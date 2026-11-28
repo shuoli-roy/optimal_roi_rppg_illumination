@@ -87,7 +87,7 @@ def main_evaluation(name_dataset='BUAA-MIHR', algorithm='CHROM'):
         # Illumination levels.
         list_lux = ['lux 6.3', 'lux 10.0', 'lux 15.8', 'lux 25.1', 'lux 39.8', 'lux 63.1', 'lux 100.0']
         # Dataframe initialization.
-        df_eval = pd.DataFrame(columns=['attendant', 'lux', 'ROI', 'DTW', 'PCC', 'CCC', 'RMSE', 'MAE', 'MAPE'])
+        df_eval = pd.DataFrame(columns=['attendant', 'lux', 'ROI', 'DTW', 'PCC', 'CCC', 'MAE', 'MAPE'])
         # Loop over all attendants.
         for num_attendant in tqdm(list_attendant):
             # Loop over all illumination levels.
@@ -122,7 +122,7 @@ def main_evaluation(name_dataset='BUAA-MIHR', algorithm='CHROM'):
                     gt_hr = gt_hr[:sig_hr.shape[0]]
                 # Metrics calculation.
                 df_metric = util_analysis.eval_pipe(sig_bvp, sig_hr, time_bvp, gt_bvp, gt_hr, list_roi_analysis)
-                df_eval = pd.concat([df_eval, df_metric])
+                df_eval = pd.concat([df_eval, df_metric.drop(columns='RMSE')])
                 df_eval.reset_index(drop=True, inplace=True)
                 # Assign data point information.
                 df_eval.loc[len(df_eval)-len(list_roi_analysis):, 'attendant'] = num_attendant
@@ -136,7 +136,7 @@ def main_evaluation(name_dataset='BUAA-MIHR', algorithm='CHROM'):
         # Sequence num of measurement conditions.
         list_condition = list(range(0, 20))
         # Dataframe initialization.
-        df_eval = pd.DataFrame(columns=['attendant', 'condition', 'ROI', 'DTW', 'PCC', 'CCC', 'RMSE', 'MAE', 'MAPE'])
+        df_eval = pd.DataFrame(columns=['attendant', 'condition', 'ROI', 'DTW', 'PCC', 'CCC', 'MAE', 'MAPE'])
         # Loop over all attendants.
         for num_attendant in tqdm(list_attendant):
             # Loop over all measurement conditions.
@@ -170,7 +170,7 @@ def main_evaluation(name_dataset='BUAA-MIHR', algorithm='CHROM'):
                     gt_hr = gt_hr[:sig_hr.shape[0]]
                 # Metrics calculation.
                 df_metric = util_analysis.eval_pipe(sig_bvp, sig_hr, time_bvp, gt_bvp, gt_hr, list_roi_analysis)
-                df_eval = pd.concat([df_eval, df_metric])
+                df_eval = pd.concat([df_eval, df_metric.drop(columns='RMSE')])
                 df_eval.reset_index(drop=True, inplace=True)
                 # Assign data point information.
                 df_eval.loc[len(df_eval)-len(list_roi_analysis):, 'attendant'] = num_attendant

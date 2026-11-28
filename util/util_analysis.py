@@ -741,7 +741,7 @@ def eval_pipe(sig_bvp, sig_hr, time_gt, gt_bvp, gt_hr, list_roi_analysis):
         sig_hr_crt = sig_hr[:, i_roi]
 
         # RMSE.
-        list_RMSE[i_roi] = np.sqrt(metrics.mean_absolute_error(gt_hr, sig_hr_crt))
+        list_RMSE[i_roi] = np.sqrt(metrics.mean_squared_error(gt_hr, sig_hr_crt))
         # MAE.
         list_MAE[i_roi] = metrics.mean_absolute_error(gt_hr, sig_hr_crt)
         # MAPE.
@@ -776,13 +776,14 @@ def eval_pipe(sig_bvp, sig_hr, time_gt, gt_bvp, gt_hr, list_roi_analysis):
     list_PCC = list_PCC/num_win
     list_CCC = list_CCC/num_win
     # Dataframe initialization.
-    df_metric = pd.DataFrame(columns=['ROI', 'DTW', 'PCC', 'CCC', 'RMSE', 'MAE'])
-    df_metric.loc[:, 'ROI'] = list_roi_analysis
-    df_metric.loc[:, 'DTW'] = list_DTW
-    df_metric.loc[:, 'PCC'] = list_PCC
-    df_metric.loc[:, 'CCC'] = list_CCC
-    df_metric.loc[:, 'RMSE'] = list_RMSE
-    df_metric.loc[:, 'MAE'] = list_MAE
-    df_metric.loc[:, 'MAPE'] = list_MAPE
+    df_metric = pd.DataFrame({
+        'ROI': list_roi_analysis,
+        'DTW': list_DTW,
+        'PCC': list_PCC,
+        'CCC': list_CCC,
+        'RMSE': list_RMSE,
+        'MAE': list_MAE,
+        'MAPE': list_MAPE,
+    })
 
     return df_metric
